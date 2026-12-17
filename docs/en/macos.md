@@ -71,3 +71,13 @@ Then go to a project folder and run `claude`. The first time, the browser will o
 in.
 
 Something failing? Check **[Troubleshooting](troubleshooting.md)**.
+
+## Big Sur / Monterey
+
+On macOS 11 and 12, the portable kit pairs Claude Code 2.1.112 with Node 22.23.2 for Intel or Apple Silicon. This legacy route is separate from the native installer. Mach-O headers and the JavaScript client were checked on Linux. Startup on these macOS versions still needs hardware validation.
+
+With Node 22.23.2 and npm available, check the legacy edition from a terminal:
+
+```bash
+npm exec --yes --package=@anthropic-ai/claude-code@2.1.112 -- claude --version
+```

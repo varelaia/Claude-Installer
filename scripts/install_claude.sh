@@ -70,16 +70,16 @@ fi
 
 # 4) Cargar en la sesión actual (solo este subshell) y verificar.
 export PATH="$BIN_DIR:$PATH"
-if command -v claude >/dev/null 2>&1; then
+if version=$(claude --version) && [[ -n $version ]]; then
     say ""
     say "=== ✅ Claude Code lista ==="
     say "Ruta:    $(command -v claude)"
-    say "Versión: $(claude --version 2>/dev/null || echo '(ejecuta: claude --version)')"
+    say "Versión: $version"
     say ""
     say "▶ Para empezar:  abre una terminal NUEVA (o 'source $PROFILE'), entra a un proyecto y ejecuta:  claude"
     say "  La primera vez se abrirá el navegador para iniciar sesión (Pro/Max/Team/Enterprise o Console API)."
     say "  Diagnóstico:  claude doctor"
 else
-    say "✗ 'claude' no quedó en el PATH. Ejecuta:  source $PROFILE" >&2
+    say "✗ No se pudo ejecutar claude --version. Revisa la instalación y el PATH." >&2
     exit 1
 fi
