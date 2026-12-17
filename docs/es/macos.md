@@ -70,3 +70,13 @@ Después, entra a la carpeta de un proyecto y ejecuta `claude`. La primera vez s
 navegador para iniciar sesión.
 
 ¿Algo falla? Revisa la [Solución de problemas](troubleshooting.md).
+
+## Big Sur / Monterey
+
+En macOS 11 y 12, el kit portable puede ejecutar Claude Code 2.1.112 con Node 22.23.2 para Intel o Apple Silicon. Esta es una ruta heredada independiente del instalador oficial. Se verificaron las cabeceras Mach-O y el cliente JavaScript desde Linux. El arranque en un Mac con esas versiones sigue pendiente.
+
+Con Node 22.23.2 y npm disponibles, puedes comprobar la edición heredada en una terminal:
+
+```bash
+npm exec --yes --package=@anthropic-ai/claude-code@2.1.112 -- claude --version
+```
